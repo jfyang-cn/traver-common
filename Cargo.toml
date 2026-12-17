@@ -1,0 +1,18 @@
+[package]
+name = "common"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description = "Common types and utilities for traver-rs"
+
+[dependencies]
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+nalgebra = { version = "0.33", features = ["serde-serialize"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# 日志
+log = "0.4"
+
+# 共享地图快照
+arc-swap = "1"
