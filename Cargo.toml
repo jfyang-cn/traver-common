@@ -1,8 +1,8 @@
 [package]
 name = "common"
-version.workspace = true
-edition.workspace = true
-authors.workspace = true
+version = "0.1.0"
+edition = "2021"
+authors = ["jf.yang"]
 description = "Common types and utilities for traver-rs"
 
 [dependencies]
