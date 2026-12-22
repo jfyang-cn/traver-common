@@ -1,12 +1,12 @@
 use nalgebra::{Isometry3, Translation3};
 
-#[derive(Debug, Clone, Copy, Default)]
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct Point2 {
     pub x: f64,
     pub y: f64,
 }
 
-#[derive(Debug, Clone, Copy, Default)]
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct Pose2 {
     pub x: f64,
     pub y: f64,
@@ -20,7 +20,7 @@ pub struct Point3 {
     pub z: f64,
 }
 
-#[derive(Debug, Clone, Copy, Default)]
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct Pose3 {
     pub x: f64,
     pub y: f64,
