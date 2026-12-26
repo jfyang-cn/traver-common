@@ -15,6 +15,7 @@ pub use geometry::{
 	Pose2,
 	Path, 
 	Pose,
+	Twist,
 	Vector3,
 	interpolate_path,
 };

@@ -1,5 +1,6 @@
 pub mod path;
 pub mod pose;
+pub mod twist;
 pub mod vector;
 
 pub use path::interpolate_path;
@@ -14,6 +15,10 @@ pub use pose::{
 	Point2,
 	Pose2,
 	Pose,
+};
+
+pub use twist::{
+	Twist,
 };
 
 pub use vector::{
