@@ -27,6 +27,7 @@ pub use time::{
 pub use sensor::{
 	FrameId,
     Imu,
+    ImuBuffer,
     Point3D,
     PointCloud,
     PointCloudBuffer,
