@@ -25,12 +25,14 @@ pub use time::{
 	Timestamp,
 };
 pub use sensor::{
+	ExclusionBox,
 	FrameId,
     Imu,
     ImuBuffer,
     Point3D,
     PointCloud,
     PointCloudBuffer,
+    PointCloudFilter,
     TimedPoint,
     TimedPointCloud,
     TimedPointCloudBuffer,
