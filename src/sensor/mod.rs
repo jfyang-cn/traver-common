@@ -1,6 +1,8 @@
+pub mod imu;
 pub mod point_cloud;
 pub mod point_cloud_buffer;
 
+pub use imu::Imu;
 pub use point_cloud::{
     Point3D,
     FrameId,
