@@ -1,10 +1,10 @@
 use nalgebra::{Matrix3, UnitQuaternion, Vector3};
 
-/// 通用 IMU 观测数据（单位：SI — rad/s、m/s²、秒）。
+/// 通用 IMU 观测数据（单位：SI — rad/s、m/s²、纳秒）。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Imu {
-    /// 采样时间戳（秒）。
-    pub timestamp: f64,
+    /// 采样时间戳（纳秒）。
+    pub timestamp: i64,
     /// 姿态四元数（无姿态解算能力时为 `None`，对应 ROS 中 `orientation_covariance[0] == -1`）。
     pub orientation: Option<UnitQuaternion<f64>>,
     /// 角速度（rad/s）。
@@ -22,7 +22,7 @@ pub struct Imu {
 impl Imu {
     /// 创建不含协方差与姿态的纯 6 轴 IMU 数据。
     pub fn raw(
-        timestamp: f64,
+        timestamp: i64,
         angular_velocity: Vector3<f64>,
         linear_acceleration: Vector3<f64>,
     ) -> Self {
@@ -37,7 +37,7 @@ impl Imu {
         }
     }
 
-    /// 检查时间戳、观测值与已提供的协方差是否全部有限。
+    /// 检查观测值与已提供的协方差是否全部有限。
     pub fn is_finite(&self) -> bool {
         let cov_ok = |c: &Option<Matrix3<f64>>| {
             c.map_or(true, |m| m.iter().all(|v| v.is_finite()))
@@ -46,8 +46,7 @@ impl Imu {
             .orientation
             .map_or(true, |q| q.coords.iter().all(|v| v.is_finite()));
 
-        self.timestamp.is_finite()
-            && quat_ok
+        quat_ok
             && self.angular_velocity.iter().all(|v| v.is_finite())
             && self.linear_acceleration.iter().all(|v| v.is_finite())
             && cov_ok(&self.orientation_covariance)
