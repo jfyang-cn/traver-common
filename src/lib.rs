@@ -33,6 +33,7 @@ pub use sensor::{
     PointCloudBuffer,
     TimedPoint,
     TimedPointCloud,
+    TimedPointCloudBuffer,
 };
 pub use tf::{
 	TfBuffer,
