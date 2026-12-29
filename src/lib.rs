@@ -29,6 +29,7 @@ pub use sensor::{
 	FrameId,
     Imu,
     ImuBuffer,
+    LivoxFilterConfig,
     Point3D,
     PointCloud,
     PointCloudBuffer,

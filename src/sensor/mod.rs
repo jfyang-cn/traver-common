@@ -18,6 +18,7 @@ pub use point_cloud_buffer::{
 };
 pub use point_cloud_filter::{
     ExclusionBox,
+    LivoxFilterConfig,
     PointCloudFilter,
 };
 pub use time_point::{

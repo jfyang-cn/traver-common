@@ -66,6 +66,25 @@ impl Default for PointCloudFilter {
     }
 }
 
+#[derive(Debug, Clone, Copy)]
+pub struct LivoxFilterConfig {
+    pub intensity: f32,      // 对齐 C++ intensity（若 msg.reflectivity 为 u8，可按需转为 u8）
+    pub min_blind: f32,      // minblind
+    pub max_blind: f32,      // maxblind
+    pub filter_num: usize,   // filter_num（建议 > 0，避免取模除零）
+}
+
+impl Default for LivoxFilterConfig {
+    fn default() -> Self {
+        Self {
+            intensity: 0.0,
+            min_blind: 0.1,
+            max_blind: 100.0,
+            filter_num: 3,
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
