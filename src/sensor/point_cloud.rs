@@ -6,6 +6,8 @@ pub enum FrameId {
     Base,
     Camera,
     Local,
+    Front,
+    Rear,
 }
 
 #[derive(Debug, Clone)]
@@ -33,6 +35,8 @@ impl FrameId {
             FrameId::Base => "base_link",
             FrameId::Camera => "camera_link",
             FrameId::Local => "local",
+            FrameId::Front => "front",
+            FrameId::Rear => "rear",   
         }
     }
 
@@ -44,6 +48,8 @@ impl FrameId {
             "base_link" => Some(FrameId::Base),
             "camera_link" => Some(FrameId::Camera),
             "local" => Some(FrameId::Local),
+            "front" => Some(FrameId::Front),
+            "rear" => Some(FrameId::Rear),
             _ => None,
         }
     }
