@@ -1,5 +1,6 @@
 use std::collections::VecDeque;
 use std::sync::RwLock;
+use std::time::Duration;
 
 use nalgebra::Isometry3;
 
@@ -68,6 +69,27 @@ impl TfBuffer {
             .map(|(_, transform)| *transform)
     }
 
+    /// 查询 timestamp 对应的 parent -> child（带最大时间容差）。
+    ///
+    /// 返回 timestamp 之前最近的一帧；若时间差超过 `max_dt` 则返回 `None`。
+    pub fn lookup_with_tolerance(
+        &self,
+        timestamp: Timestamp,
+        max_dt: Duration,
+    ) -> Option<Isometry3<f64>> {
+        let guard = self.transforms.read().unwrap();
+        let max_dt_ns = max_dt.as_nanos();
+
+        let (ts, transform) = guard.iter().rev().find(|(t, _)| *t <= timestamp)?;
+        let dt_ns = timestamp.duration_since(*ts)?;
+
+        if dt_ns >= 0 && (dt_ns as u128) <= max_dt_ns {
+            Some(*transform)
+        } else {
+            None
+        }
+    }
+
     /// 获取最新位姿及其原始时间戳。
     pub fn latest(&self) -> Option<(Timestamp, Isometry3<f64>)> {
         let guard = self.transforms.read().unwrap();
@@ -98,5 +120,60 @@ impl TfBuffer {
 
     pub fn child(&self) -> String {
         self.child.clone()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn iso_x(x: f64) -> Isometry3<f64> {
+        Isometry3::translation(x, 0.0, 0.0)
+    }
+
+    #[test]
+    fn lookup_with_tolerance_exact_match() {
+        let buf = TfBuffer::new(10, "map", "base_link");
+        buf.push(Timestamp::new(10, 500_000_000), iso_x(1.0));
+
+        let got = buf.lookup_with_tolerance(Timestamp::new(10, 500_000_000), Duration::ZERO);
+        assert_eq!(got, Some(iso_x(1.0)));
+    }
+
+    #[test]
+    fn lookup_with_tolerance_older_frame_within_max_dt() {
+        let buf = TfBuffer::new(10, "map", "base_link");
+        buf.push(Timestamp::new(10, 100_000_000), iso_x(1.0));
+        buf.push(Timestamp::new(10, 200_000_000), iso_x(2.0));
+
+        let got = buf.lookup_with_tolerance(
+            Timestamp::new(10, 250_000_000),
+            Duration::from_millis(50),
+        );
+        assert_eq!(got, Some(iso_x(2.0)));
+    }
+
+    #[test]
+    fn lookup_with_tolerance_older_frame_exceeds_max_dt() {
+        let buf = TfBuffer::new(10, "map", "base_link");
+        buf.push(Timestamp::new(10, 100_000_000), iso_x(1.0));
+
+        let got = buf.lookup_with_tolerance(
+            Timestamp::new(10, 200_000_000),
+            Duration::from_millis(50),
+        );
+        assert_eq!(got, None);
+    }
+
+    #[test]
+    fn lookup_with_tolerance_only_newer_frames_available() {
+        let buf = TfBuffer::new(10, "map", "base_link");
+        buf.push(Timestamp::new(10, 500_000_000), iso_x(3.0));
+
+        let got = buf.lookup_with_tolerance(
+            Timestamp::new(10, 400_000_000),
+            Duration::from_secs(10),
+        );
+        assert_eq!(got, None);
     }
 }
