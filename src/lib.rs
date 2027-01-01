@@ -43,7 +43,11 @@ pub use tf::{
 };
 pub use map::{
 	CostMap,
+	CostMapInflator,
 	CostMapStore,
 	CollisionCtx,
+	InflationConfig,
+	inflate_costmap,
+	inflate_costmap_in_place,
 };
 pub use perf::PerfTimer;
